@@ -3,9 +3,8 @@ title: Recruitment Trend Analysis
 emoji: 🏙️
 colorFrom: green
 colorTo: blue
-sdk: streamlit
-sdk_version: 1.31.0
-app_file: app.py
+sdk: docker
+app_port: 7860
 pinned: false
 license: apache-2.0
 ---
