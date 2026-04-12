@@ -75,11 +75,19 @@ hours_data = query_db("SELECT training_hours FROM recruitment")
 hist_data = [hours_data['training_hours'].tolist()]
 group_labels = ['Training Hours']
 
-fig_hours = ff.create_distplot(hist_data, group_labels, bin_size=[5], show_hist=True, show_rug=False, colors=['#10B981'])
+# Training Hours Distribution
+fig_hours = px.histogram(
+    hours_data, x="training_hours", 
+    nbins=50, 
+    title="Training Intensity Analysis",
+    template="plotly_white",
+    color_discrete_sequence=['#10B981'],
+    opacity=0.8
+)
 fig_hours.update_layout(
-    template="plotly_white", 
     margin=dict(t=50, b=50, l=0, r=0),
-    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+    xaxis_title="Training Hours",
+    yaxis_title="Candidate Count"
 )
 st.plotly_chart(fig_hours, use_container_width=True)
 
